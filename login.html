@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Log in | Barandee Health Care</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="top"><a href="index.html"><span class="lg">+</span>Barandee Health Care</a></header>
+<form class="c box" id="f"><h2>Log in</h2><label for="i">ID</label><input id="i" required autocomplete="username"><label for="p">Password</label><input id="p" type="password" required autocomplete="current-password"><label for="r">Role</label><select id="r"><option value="patient">Patient</option><option value="reception">Reception</option><option value="doctor">Doctor</option><option value="nurse">Nurse</option><option value="pharmacy">Pharmacy</option><option value="lab">Lab</option><option value="cashier">Cashier</option><option value="admin">Admin</option></select><p class="bad" id="e" role="alert"></p><button>Log in</button><p><a class="lk" id="rs">Reset demo data</a></p><p><small>Demo ID: Shafi'i, password: 123456</small></p></form>
+<script src="js/core.js"></script>
+<script>document.getElementById('f').onsubmit=e=>{e.preventDefault();const i=g('i').trim().replace(/[’‘`]/g,"'"),p=g('p'),r=g('r');
+const u=i.toLowerCase()=="shafi'i"&&p=='123456'?S.users.find(x=>x.role==r):S.users.find(x=>x.role==r&&(x.phone==i||x.sid==i||x.email==i)&&x.pass==p);
+if(!u){document.getElementById('e').textContent='Wrong ID or password. Check them and try again.';return}
+try{localStorage.setItem(K,JSON.stringify(S));localStorage.setItem('barandee-uid',u.id)}catch(x){}
+location.href=r+'-dashboard.html'};document.getElementById('rs').onclick=()=>{if(confirm('Erase all entries and restore the sample data for today?')){localStorage.removeItem(K);location.reload()}};</script>
+</body></html>
