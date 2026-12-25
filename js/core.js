@@ -1,4 +1,4 @@
-const K='barandee-v2',TESTS={'Malaria Test':3000,'Blood Test':12000,'X-Ray':8000,'Urine Test':2500},DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],PAL=['#0b57d0','#7a9fe6','#e57373','#4caf7a','#f2a54a'];
+const K='barandee-v3',TESTS={'Malaria Test':3000,'Blood Test':12000,'X-Ray':8000,'Urine Test':2500},DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],PAL=['#0b57d0','#7a9fe6','#e57373','#4caf7a','#f2a54a'];
 const now16=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),td=()=>now16().slice(0,10),dayN=n=>new Date(Date.now()+n*864e5-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const mk=(id,pid,did,token,status,slot,x={})=>({id,pid,did,slot:slot||td()+'T09:00',token,status,dx:'',ins:'',rx:'none',meds:[],doses:[],labs:[],vitals:null,follow:null,refer:null,disch:null,...x});
 function seed(){const u=(id,name,role,sid,phone,email,x={})=>({id,name,role,sid,phone,email,pass:'1234',...x}),beds=[];
@@ -8,7 +8,7 @@ const S={n:100,beds,reports:[],users:[u(1,'Mr Musa','admin','ADM-001','0800','ad
 u(8,'John Okoro','patient','','0807','',{age:34,gender:'Male',blood:'O+',allergy:'Penicillin'}),u(9,'Mary Bello','patient','','0808','',{age:28,gender:'Female'}),u(10,'Chidi Eze','patient','','0809','',{age:45,gender:'Male'})],
 sched:[0,1,2,3,4,5,6].map(d=>({id:50+d,did:2,day:d,st:'08:00',en:'17:00'})),bills:[],
 visits:[hs(11,'2026-11-12','Malaria','Artemether'),hs(12,'2026-10-02','Fever','Paracetamol'),hs(13,'2026-09-15','Hypertension Check',''),mk(20,8,2,1,'waiting',0,{vitals:{t:'38.5',b:'120/80',p:'88',o:'98',w:'72'}}),mk(21,9,2,2,'consulting'),mk(22,10,2,3,'waiting')]};
-S.beds[0].vid=20;S.beds[9].vid=21;S.beds[2].vid=22;[20,21,22].forEach((v,i)=>S.bills.push({id:70+i,vid:v,pid:8+i,item:'Consultation',amt:5000,status:'pending'}));return S}
+S.beds[0].vid=20;S.beds[9].vid=21;S.beds[2].vid=22;[20,21,22].forEach((v,i)=>S.bills.push({id:70+i,vid:v,pid:8+i,item:'Consultation',amt:5000,status:'pending'}));Object.assign(S.visits.find(v=>v.id==21),{dx:'Fever',rx:'pending',ins:'Take after food',meds:[{drug:'Paracetamol',dose:'500mg',tpd:3,first:'08:00',days:3}]});return S}
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||seed();
 let U=null,PG='home',ARG=null,M='',BK={d:'',dt:''},LG='pt',RGS=false,VT='History',AT='Today',FL='All',GN='Male',UR='Normal',PM='Cash',ONB=1;
 const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}R()},g=i=>document.getElementById(i).value,ck=i=>document.getElementById(i).checked;
